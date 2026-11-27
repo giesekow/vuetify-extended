@@ -222,6 +222,8 @@ export interface FieldParams {
   autocompleteAddText?: UIText;
   autocompleteSelectedText?: UIText;
   autocompleteRemoveText?: UIText;
+  collectionAddText?: UIText;
+  collectionRemoveText?: UIText;
   autocompleteDisableRemove?: boolean;
   autocompleteLoadMore?: 'scroll'|'button';
   searchDebounceMs?: number;
@@ -4128,6 +4130,14 @@ export class Field extends UIBase {
       this.collectionHeaders,
       (value) => this.$text(value),
     );
+    const collectionAddText = this.$text(
+      this.params.value.collectionAddText,
+      this.$uiText('ve.collection.addItem', 'Add item'),
+    );
+    const collectionRemoveText = this.$text(
+      this.params.value.collectionRemoveText,
+      this.$uiText('ve.collection.removeSelected', 'Remove selected items'),
+    );
     
     if (!this.collectionLoaded.value) {
       this.loadCollectionInformation();
@@ -4175,6 +4185,8 @@ export class Field extends UIBase {
                   size: 28,
                   icon: true,
                   class: ['mr-4'],
+                  title: collectionRemoveText,
+                  'aria-label': collectionRemoveText,
                   onClick: () => {
                     this.onCollectionItemRemoved();
                   }
@@ -4192,6 +4204,8 @@ export class Field extends UIBase {
                     color: 'primary',
                     size: 28,
                     icon: true,
+                    title: collectionAddText,
+                    'aria-label': collectionAddText,
                     onClick: async () => {
                       await this.createCollectionForm();
                       if (this.collectionForm) {

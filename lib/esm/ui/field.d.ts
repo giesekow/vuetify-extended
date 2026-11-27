@@ -143,6 +143,8 @@ export interface FieldParams {
     autocompleteAddText?: UIText;
     autocompleteSelectedText?: UIText;
     autocompleteRemoveText?: UIText;
+    collectionAddText?: UIText;
+    collectionRemoveText?: UIText;
     autocompleteDisableRemove?: boolean;
     autocompleteLoadMore?: 'scroll' | 'button';
     searchDebounceMs?: number;

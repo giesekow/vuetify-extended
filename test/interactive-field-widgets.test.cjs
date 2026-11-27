@@ -85,5 +85,17 @@ assert.match(cssSource, /\.vef-pagination[\s\S]*rgb\(var\(--v-theme-surface\)\)/
   'Pagination surfaces must follow Vuetify theme tokens.');
 assert.match(cssSource, /rgba\(var\(--v-border-color\), var\(--v-border-opacity\)\)/,
   'Pagination outlines must follow Vuetify border tokens.');
+assert.match(fieldSource, /collectionAddText\?: UIText;/,
+  'Collection fields must support page-owned add-control text.');
+assert.match(fieldSource, /collectionRemoveText\?: UIText;/,
+  'Collection fields must support page-owned remove-control text.');
+assert.match(fieldSource, /const collectionAddText = this\.\$text\([\s\S]{0,180}ve\.collection\.addItem[\s\S]{0,100}'Add item'/,
+  'Collection add text must use a localized framework fallback.');
+assert.match(fieldSource, /const collectionRemoveText = this\.\$text\([\s\S]{0,180}ve\.collection\.removeSelected[\s\S]{0,100}'Remove selected items'/,
+  'Collection remove text must use a localized framework fallback.');
+assert.match(fieldSource, /title: collectionRemoveText,\s*'aria-label': collectionRemoveText,/,
+  'Collection remove controls must expose matching hover and accessible names.');
+assert.match(fieldSource, /title: collectionAddText,\s*'aria-label': collectionAddText,/,
+  'Collection add controls must expose matching hover and accessible names.');
 
 console.log('Interactive pagination and HTML-view Field contracts passed.');
